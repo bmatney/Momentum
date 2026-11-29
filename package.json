@@ -2,6 +2,7 @@
   "name": "universus-lifetracker",
   "private": true,
   "version": "1.1.0",
+  "buildNumber": 3,
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,6 +13,9 @@
     "check": "npm run lint && npm test && npm run build",
     "prepare:native": "npm run check && cap copy ios && cap copy android",
     "release:check": "node scripts/release-check.mjs",
+    "version:show": "node scripts/version.mjs show",
+    "version:sync": "node scripts/version.mjs sync",
+    "version:bump": "node scripts/version.mjs bump",
     "prepare:android": "npm run check && cap sync android",
     "build:web": "vite build --base=/Momentum/play/ --outDir=work/web-dist && node scripts/build-web-worker.mjs"
   },

@@ -14,6 +14,15 @@ def hasReleaseSigning = keystorePropertiesFile.exists()
 def releaseStorePassword = System.getenv('MOMENTUM_KEYSTORE_PASSWORD')
 def releaseKeyPassword = System.getenv('MOMENTUM_KEY_PASSWORD') ?: releaseStorePassword
 
+// The app version lives only in package.json ("version" and "buildNumber").
+// Change it with `npm run version:bump`, never here.
+def appPackage = new groovy.json.JsonSlurper().parse(rootProject.file('../package.json'))
+def appVersionName = appPackage.version as String
+def appVersionCode = appPackage.buildNumber as Integer
+if (!(appVersionName ==~ /\d+\.\d+\.\d+/) || appVersionCode == null || appVersionCode < 1) {
+    throw new GradleException("package.json needs a MAJOR.MINOR.PATCH \"version\" and a positive integer \"buildNumber\".")
+}
+
 android {
     namespace = "com.bamsax.Momentum"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -21,8 +30,8 @@ android {
         applicationId "com.bamsax.Momentum"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 3
-        versionName "1.1.0"
+        versionCode appVersionCode
+        versionName appVersionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

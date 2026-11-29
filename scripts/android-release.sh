@@ -21,8 +21,8 @@ if [[ -z "${JAVA_HOME:-}" && -d "/Applications/Android Studio.app/Contents/jbr/C
   export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 fi
 
-version_name="$(sed -nE 's/^[[:space:]]*versionName "([^"]+)".*/\1/p' "$android/app/build.gradle")"
-version_code="$(sed -nE 's/^[[:space:]]*versionCode ([0-9]+).*/\1/p' "$android/app/build.gradle")"
+version_name="$(node -p "require('$root/package.json').version")"
+version_code="$(node -p "require('$root/package.json').buildNumber")"
 echo "Building Momentum $version_name (version code $version_code)."
 echo "Make sure version code $version_code has never been uploaded to Google Play."
 

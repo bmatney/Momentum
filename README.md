@@ -46,9 +46,25 @@ Public support and other Momentum communications use momentumuvs@gmail.com.
 
 ## Release 1.1.0 preparation
 
-Version 1.1.0 is build 2 on iOS (never uploaded) and version code 3 on Android
-(version code 2 was uploaded to Google Play on Oct 29, 2026). Check store availability
-of any new build number before setting `storeVersionConfirmed`.
+### Version numbers
+
+The version is kept in one place, `package.json`: `version` is the marketing version
+(1.1.0) and `buildNumber` is the build number shared by both stores (iOS build,
+Android version code). Android reads both values from `package.json` at build time;
+the Xcode project is updated by script and `npm test` fails if it drifts.
+
+```bash
+npm run version:show
+npm run version:bump            # build number +1 (use before every store upload)
+npm run version:bump -- patch   # also: minor, major; the build number always goes up
+npm run version:sync            # rewrite the Xcode project from package.json
+```
+
+Google Play never accepts a build number twice (build 2 was uploaded on Oct 29, 2026
+and build 3 on Nov 29, 2026), so bump before each upload. After confirming the new
+number is unused on both stores, set `confirmedStoreVersion` in `release.config.json`
+to the exact string `npm run release:check` asks for, such as `"1.1.0 (4)"`; any later
+bump invalidates that confirmation automatically.
 Android uses Gradle 9.9.3 and AGP 9.5.3 (Android Studio 2026.2.2 or newer); targets
 remain Android API 36 and iOS 15+.
 Vite 8 explicitly targets Safari 15 and Chrome 107 rather than raising the web
@@ -75,8 +91,8 @@ Release signing is configured in Gradle and reads two inputs:
 - The `MOMENTUM_KEYSTORE_PASSWORD` environment variable (and `MOMENTUM_KEY_PASSWORD`
   if the key password differs from the keystore password).
 
-To build a signed bundle for Google Play, first raise `versionCode` in
-`android/app/build.gradle` to a number Play has never seen, then run:
+To build a signed bundle for Google Play, first run `npm run version:bump` so the
+build number is one Play has never seen, then run:
 
 ```bash
 scripts/android-release.sh
