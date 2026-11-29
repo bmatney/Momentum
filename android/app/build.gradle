@@ -54,7 +54,10 @@ android {
             if (hasReleaseSigning) {
                 signingConfig signingConfigs.release
             }
-            minifyEnabled false
+            // R8 removes unused library code and resources from release builds.
+            // Capacitor ships keep rules for plugin classes called from the web layer.
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }

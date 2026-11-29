@@ -18,7 +18,7 @@ import { App as CapApp } from '@capacitor/app';
 import { ScreenOrientation } from '@capacitor/screen-orientation';
 
 // Assets & Styles
-import logo from './assets/logo.png';
+import logo from './assets/logo.webp';
 import "./App.css";
 
 // =========================================
