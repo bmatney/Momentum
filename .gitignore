@@ -30,3 +30,7 @@ work/
 keystore.properties
 *.p12
 *.mobileprovision
+
+# Playwright output
+test-results/
+playwright-report/

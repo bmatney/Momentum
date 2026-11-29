@@ -7,7 +7,12 @@ A two-player life tracker for UniVersus, built with React and Capacitor.
 - `npm ci` installs the locked dependencies.
 - `npm run dev` starts the web preview.
 - `npm run lint` checks source code, excluding generated native web assets.
-- `npm test` checks game state, Undo, reset, and saved-game recovery.
+- `npm test` checks game state, Undo, reset, saved-game recovery and version sync.
+- `npm run test:e2e` drives the production build in a Chromium phone (Android engine)
+  and a WebKit phone (iOS engine): setup, life changes, history and Undo, the attack
+  calculator, a full best-of-three match, the dice roll, reload recovery, reset options,
+  small-screen layout and dialog keyboard access. Run `npx playwright install chromium webkit`
+  once first. CI runs both suites on every pull request.
 - `npm run build` produces the production web app in `dist/`.
 
 ## Native builds
