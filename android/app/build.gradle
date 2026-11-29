@@ -1,5 +1,19 @@
 apply plugin: 'com.android.application'
 
+// Release signing. The keystore path and alias come from android/keystore.properties
+// (git-ignored; see keystore.properties.example). Passwords are never stored in a file:
+// they are read from MOMENTUM_KEYSTORE_PASSWORD (and optionally MOMENTUM_KEY_PASSWORD).
+// scripts/android-release.sh prompts for them. Without keystore.properties, release
+// builds stay unsigned.
+def keystorePropertiesFile = rootProject.file('keystore.properties')
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+}
+def hasReleaseSigning = keystorePropertiesFile.exists()
+def releaseStorePassword = System.getenv('MOMENTUM_KEYSTORE_PASSWORD')
+def releaseKeyPassword = System.getenv('MOMENTUM_KEY_PASSWORD') ?: releaseStorePassword
+
 android {
     namespace = "com.bamsax.Momentum"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -16,8 +30,21 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        if (hasReleaseSigning) {
+            release {
+                storeFile file(keystoreProperties.getProperty('storeFile'))
+                keyAlias keystoreProperties.getProperty('keyAlias')
+                storePassword releaseStorePassword
+                keyPassword releaseKeyPassword
+            }
+        }
+    }
     buildTypes {
         release {
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
@@ -51,4 +78,19 @@ try {
     }
 } catch(Exception e) {
     logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}
+
+// Fail early with a clear message instead of a keystore error deep in packaging.
+tasks.matching { it.name == 'validateSigningRelease' }.configureEach {
+    doFirst {
+        if (hasReleaseSigning) {
+            if (!releaseStorePassword) {
+                throw new GradleException('Release signing is configured in keystore.properties, but MOMENTUM_KEYSTORE_PASSWORD is not set. Run scripts/android-release.sh to be prompted for it.')
+            }
+            def store = file(keystoreProperties.getProperty('storeFile'))
+            if (!store.exists()) {
+                throw new GradleException("Keystore not found: ${store}")
+            }
+        }
+    }
 }

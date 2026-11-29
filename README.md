@@ -46,9 +46,11 @@ Public support and other Momentum communications use momentumuvs@gmail.com.
 
 ## Release 1.1.0 preparation
 
-The next candidate is version 1.1.0 / build 2 on both platforms. Store availability
-of these numbers must still be checked before setting `storeVersionConfirmed`.
-Android uses Gradle 9.6.0 and AGP 9.4.1; targets remain Android API 36 and iOS 15+.
+Version 1.1.0 is build 2 on iOS (never uploaded) and version code 3 on Android
+(version code 2 was uploaded to Google Play on Oct 29, 2026). Check store availability
+of any new build number before setting `storeVersionConfirmed`.
+Android uses Gradle 9.9.3 and AGP 9.5.3 (Android Studio 2026.2.2 or newer); targets
+remain Android API 36 and iOS 15+.
 Vite 8 explicitly targets Safari 15 and Chrome 107 rather than raising the web
 syntax target implicitly. This does not replace testing on the oldest devices.
 
@@ -63,6 +65,28 @@ from the `gh-pages` branch at https://bmatney.github.io/Momentum/ and
 https://bmatney.github.io/Momentum/privacy.html. Both live pages were verified,
 and their URLs are configured in `release.config.json`.
 Do not mark the release check complete until the store version numbers are verified.
+
+## Signed Android release
+
+Release signing is configured in Gradle and reads two inputs:
+
+- `android/keystore.properties` (git-ignored) with the keystore path and key alias.
+  Copy `android/keystore.properties.example` to create it. It never contains passwords.
+- The `MOMENTUM_KEYSTORE_PASSWORD` environment variable (and `MOMENTUM_KEY_PASSWORD`
+  if the key password differs from the keystore password).
+
+To build a signed bundle for Google Play, first raise `versionCode` in
+`android/app/build.gradle` to a number Play has never seen, then run:
+
+```bash
+scripts/android-release.sh
+```
+
+It prompts for the keystore password without echoing it, runs `npm run check`,
+syncs Capacitor, builds `bundleRelease`, verifies the signature, and copies the
+bundle to `~/Documents/Momentum-<version>-build<code>.aab` (pass another folder as
+the first argument to change that). Without `keystore.properties`, release builds
+are produced unsigned, as before.
 
 ## Web app
 
