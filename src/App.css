@@ -49,7 +49,7 @@ p { line-height: 1.55; margin: 0; }
   position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
   width: min(54vw, 280px); opacity: .045; pointer-events: none; z-index: -1;
 }
-.game-area { display: flex; flex-direction: column; width: 100%; max-width: 620px; min-height: calc(100dvh - 48px); }
+.game-area { display: flex; flex-direction: column; width: 100%; max-width: 620px; min-height: calc(100dvh - max(12px, env(safe-area-inset-top)) - max(12px, env(safe-area-inset-bottom))); }
 .player { flex: 1 0 auto; min-height: min-content; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; }
 .player-rotate { transform: rotate(180deg); }
 .player-name { font-size: 1.4rem; letter-spacing: 1px; color: var(--text-dim); max-width: 100%; overflow-wrap: anywhere; }
@@ -119,7 +119,7 @@ input[type='text'], input:not([type]) { display: block; width: 100%; margin-top:
 .health-gain { color: var(--uvs-blue); } .health-loss { color: var(--uvs-orange); }
 .license-text { white-space: pre-wrap; overflow-wrap: anywhere; font: .875rem/1.5 system-ui, sans-serif; }
 summary { cursor: pointer; min-height: 44px; padding: 12px 0; }
-.save-warning { position: fixed; top: 0; left: 0; right: 0; z-index: 200; background: #671b1b; padding: 10px; font-size: 1rem; }
+.save-warning { position: fixed; top: 0; left: 0; right: 0; z-index: 200; background: #671b1b; padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 10px max(10px, env(safe-area-inset-left)); font-size: 1rem; }
 @media (max-height: 700px) {
   .attack-panel { padding: 16px; gap: 12px; }
   .player-name { font-size: 1.1rem; min-height: 44px; }

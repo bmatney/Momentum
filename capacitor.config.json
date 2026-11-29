@@ -6,6 +6,11 @@
     "allowsBackForwardNavigationGestures": true
   },
   "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "DARK",
+      "initialViewportFitValueHint": "cover"
+    },
     "SplashScreen": {
       "launchShowDuration": 3000,
       "launchAutoHide": false,
