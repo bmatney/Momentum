@@ -1,7 +1,7 @@
 // Generated from the complete web build. Updates activate only after existing clients close.
-const CACHE = 'momentum-play-63d9d3a89c70af7f';
+const CACHE = 'momentum-play-ae77e115bf78c747';
 const PREFIX = 'momentum-play-';
-const ASSETS = ["assets/index-BZNdE7W4.js","assets/index-CUKXtTRc.css","assets/logo-BQSJUUh_.png","assets/web-Cn9_RJaQ.js","assets/web-D2VnehbF.js","assets/web-D7FeRhZ9.js","assets/web-DZdD2XOs.js","assets/web-DqxgXONL.js","fonts/BarlowCondensed-Bold.ttf","fonts/OFL.txt","fonts/SOURCE.md","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","index.html","manifest.webmanifest","vite.svg"];
+const ASSETS = ["assets/index-CRCRmuQv.js","assets/index-DB7fNL-F.css","assets/logo-C0j1pV17.webp","assets/web-BEtCT7P5.js","assets/web-CYXkpsgs.js","assets/web-D42RDm5P.js","assets/web-DryB1SxA.js","assets/web-DsrslOIh.js","fonts/BarlowCondensed-Bold.woff2","fonts/OFL.txt","fonts/SOURCE.md","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","index.html","manifest.webmanifest"];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS.map(path => new Request(new URL(path, self.registration.scope), { cache: 'reload' })))));
 });
