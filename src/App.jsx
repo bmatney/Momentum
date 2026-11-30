@@ -49,13 +49,15 @@ const PlayerSection = memo(({ num, name, life, onUpdate, onOpen, rotated, isFirs
   </div>
 ));
 
-const MiniLife = memo(({ num, label, life, onUpdate, inverted }) => (
+const MiniLife = memo(({ num, name, life, onUpdate, inverted }) => (
   <div className={`mini-life ${inverted ? "mini-life-inverted" : ""}`}>
-    <span className="mini-label">{label} LIFE</span>
-    <div className="mini-life-val">{life}</div>
+    <span className="mini-label" aria-hidden="true">{name} life</span>
+    <div className="mini-life-val" aria-hidden="true">{life}</div>
+    <span className="visually-hidden">{name}: {life} life</span>
     <div className="mini-controls">
-      <button aria-label={`Decrease ${label} life`} onClick={() => onUpdate(num, -1)}>-</button>
-      <button aria-label={`Increase ${label} life`} onClick={() => onUpdate(num, 1)}>+</button>
+      {/* The player number keeps labels distinct even if both players share a name. */}
+      <button aria-label={`Decrease life for ${name} (player ${num})`} onClick={() => onUpdate(num, -1)}>-</button>
+      <button aria-label={`Increase life for ${name} (player ${num})`} onClick={() => onUpdate(num, 1)}>+</button>
     </div>
   </div>
 ));
@@ -441,13 +443,13 @@ function App() {
             <div className="panel-life-display">
               {targetPlayer === 1 ? (
                 <>
-                  <MiniLife num={2} label="P2" life={player2Life} onUpdate={updatePlayerLife} />
-                  <MiniLife num={1} label="P1" life={player1Life} onUpdate={updatePlayerLife} inverted />
+                  <MiniLife num={2} name={playerName(2)} life={player2Life} onUpdate={updatePlayerLife} />
+                  <MiniLife num={1} name={playerName(1)} life={player1Life} onUpdate={updatePlayerLife} inverted />
                 </>
               ) : (
                 <>
-                  <MiniLife num={1} label="P1" life={player1Life} onUpdate={updatePlayerLife} />
-                  <MiniLife num={2} label="P2" life={player2Life} onUpdate={updatePlayerLife} inverted />
+                  <MiniLife num={1} name={playerName(1)} life={player1Life} onUpdate={updatePlayerLife} />
+                  <MiniLife num={2} name={playerName(2)} life={player2Life} onUpdate={updatePlayerLife} inverted />
                 </>
               )}
             </div>

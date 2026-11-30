@@ -72,3 +72,43 @@ test('does not announce while setting up a new game', async ({ page }) => {
     .getByRole('button', { name: 'Increase player 1 starting life' }).click();
   await expect(announcer(page)).toHaveText('');
 });
+
+test('attack calculator shows player names on its life totals', async ({ page }) => {
+  await page.getByRole('button', { name: 'Open attack panel for player 2' }).click();
+  const attack = page.getByRole('dialog', { name: 'Attack calculation' });
+  await expect(attack).toContainText('Brian life');
+  await expect(attack).toContainText('Cameron life');
+  await expect(attack.getByText('Cameron: 25 life', { exact: true })).toBeAttached();
+
+  await attack.getByRole('button', { name: 'Decrease life for Cameron (player 2)' }).click();
+  await expect(attack.getByText('Cameron: 24 life', { exact: true })).toBeAttached();
+  await attack.getByRole('button', { name: 'Increase life for Cameron (player 2)' }).click();
+  await expect(attack.getByText('Cameron: 25 life', { exact: true })).toBeAttached();
+  await expect(attack.getByRole('button', { name: 'Decrease life for Brian (player 1)' })).toBeVisible();
+});
+
+test.describe('small phone with long names', () => {
+  test.use({ viewport: { width: 320, height: 568 } });
+
+  test('attack calculator keeps long names inside the panel', async ({ page }) => {
+    const longName = 'Bartholomew Montgomery-X'; // the 24-character maximum
+    await page.getByRole('button', { name: 'Reset', exact: true }).click();
+    await page.getByRole('dialog', { name: 'Reset game?' }).getByRole('button', { name: 'New match' }).click();
+    const setup = page.getByRole('dialog', { name: 'Game setup' });
+    await setup.getByLabel('Player 1 name').fill(longName);
+    await setup.getByRole('button', { name: longName, exact: true }).click();
+
+    await page.getByRole('button', { name: 'Open attack panel for player 2' }).click();
+    const attack = page.getByRole('dialog', { name: 'Attack calculation' });
+    const panel = await attack.boundingBox();
+    for (const label of await attack.locator('.mini-label').all()) {
+      const box = await label.boundingBox();
+      expect(box.x).toBeGreaterThanOrEqual(panel.x - 0.5);
+      expect(box.x + box.width).toBeLessThanOrEqual(panel.x + panel.width + 0.5);
+    }
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+    // Screen readers still get the full name even when the visible label is shortened.
+    await expect(attack.getByText(`${longName}: 25 life`, { exact: true })).toBeAttached();
+  });
+});
