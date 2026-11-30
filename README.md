@@ -72,8 +72,11 @@ to the exact string `npm run release:check` asks for, such as `"1.1.0 (4)"`; any
 bump invalidates that confirmation automatically.
 Android uses Gradle 9.9.3 and AGP 9.5.3 (Android Studio 2026.2.2 or newer); targets
 remain Android API 36 and iOS 15+.
-Vite 8 explicitly targets Safari 15 and Chrome 107 rather than raising the web
-syntax target implicitly. This does not replace testing on the oldest devices.
+The oldest web engines supported are iOS Safari 15.0 and Android System WebView 91
+(Android 10 without WebView updates, tested on an emulator). Vite targets those for
+syntax; `npm run lint` rejects JavaScript built-ins newer than ES2021 (such as
+`Array.prototype.at`, Chrome 92) in `src/`, and `npm test` fails if a `dvh`-style
+viewport unit lacks a `vh` fallback. This does not replace testing on the oldest devices.
 
 The unused `@capacitor/assets` generator was removed to eliminate its vulnerable
 transitive dependencies. Existing native icons and splash assets remain in the
