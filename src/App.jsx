@@ -38,7 +38,9 @@ const PlayerSection = memo(({ num, name, life, onUpdate, onOpen, rotated, isFirs
 
     {isFirst && <span className="player-caption">Goes first</span>}
     <span className="player-caption">{wins} / 2 game wins</span>
-    <div className="life-total">{life}</div>
+    {/* The big number alone reads as "25" with no context; screen readers get the name too. */}
+    <div className="life-total" aria-hidden="true">{life}</div>
+    <span className="visually-hidden">{name}: {life} life</span>
 
     <div className="controls">
       <button aria-label={`Decrease player ${num} life`} onClick={(e) => { e.stopPropagation(); onUpdate(num, -1); }}>-</button>
@@ -111,6 +113,23 @@ function App() {
   const [showResetConfirm, setShowResetConfirm] = useState(false);
 
   const [utilityPanel, setUtilityPanel] = useState(null);
+  // --- State: Screen reader announcements ---
+  // Life totals change from + and −, the attack calculator and Undo. Announce the new
+  // total with the player's name so screen reader users hear every change. Derived during
+  // render from the previous totals (React's recommended pattern for reacting to changes).
+  const [announcedLives, setAnnouncedLives] = useState([player1Life, player2Life]);
+  const [lifeAnnouncement, setLifeAnnouncement] = useState('');
+  if (announcedLives[0] !== player1Life || announcedLives[1] !== player2Life) {
+    setAnnouncedLives([player1Life, player2Life]);
+    if (firstPlayer) {
+      const parts = [];
+      if (announcedLives[0] !== player1Life) parts.push(`${playerName(1)}: ${player1Life} life`);
+      if (announcedLives[1] !== player2Life) parts.push(`${playerName(2)}: ${player2Life} life`);
+      // Alternate a trailing no-break space so the same text twice is still announced.
+      setLifeAnnouncement(previous => parts.join('. ') + (previous.endsWith('\u00a0') ? '' : '\u00a0'));
+    }
+  }
+
   const changes = healthChanges(game);
   const score = matchScore(game);
   const matchWinner = score.findIndex(wins => wins >= 2) + 1;
@@ -298,6 +317,8 @@ function App() {
     <div className="container main-screen">
       <img src={logo} alt="" aria-hidden="true" className="background-watermark" />
 
+      {/* Outside the game area, which is inert (hidden from screen readers) while dialogs are open. */}
+      <p role="status" aria-atomic="true" className="visually-hidden life-announcer">{lifeAnnouncement}</p>
       {(saveFailed || preferencesSaveFailed) && <p role="alert" className="save-warning">Changes could not be saved. Keep the app open to preserve this session.</p>}
       {/* --- MAIN GAME AREA --- */}
       <div className="game-area" inert={!firstPlayer || !!gameOver || !!matchWinner || targetPlayer !== null || showResetConfirm || utilityPanel !== null}>
