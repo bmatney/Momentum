@@ -34,6 +34,11 @@ updates:
       # supports (Studio refuses to sync), so update it deliberately together with Studio.
       - dependency-name: "com.android.tools.build:gradle"
         update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      # kotlin-stdlib is pinned in android/build.gradle and sets the Kotlin version for the
+      # whole app. Android lint (AGP 9.5.3, built on Kotlin 2.2) crashes on a stdlib more than
+      # one minor version newer, so raise Kotlin together with the AGP / Android Studio upgrade.
+      - dependency-name: "org.jetbrains.kotlin:kotlin-stdlib"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
     commit-message:
       prefix: "deps(android)"
 
