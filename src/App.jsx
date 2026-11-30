@@ -135,6 +135,7 @@ function App() {
   const changes = healthChanges(game);
   const score = matchScore(game);
   const matchWinner = score.findIndex(wins => wins >= 2) + 1;
+  const gameCovered = !firstPlayer || !!gameOver || !!matchWinner || targetPlayer !== null || showResetConfirm || utilityPanel !== null;
 
   // --- State: Touch Gestures ---
   const touchStart = useRef(null);
@@ -323,7 +324,9 @@ function App() {
       <p role="status" aria-atomic="true" className="visually-hidden life-announcer">{lifeAnnouncement}</p>
       {(saveFailed || preferencesSaveFailed) && <p role="alert" className="save-warning">Changes could not be saved. Keep the app open to preserve this session.</p>}
       {/* --- MAIN GAME AREA --- */}
-      <div className="game-area" inert={!firstPlayer || !!gameOver || !!matchWinner || targetPlayer !== null || showResetConfirm || utilityPanel !== null}>
+      {/* inert hides the game behind dialogs; aria-hidden does the same for screen readers on
+          older WebViews (before Chrome 102 / Safari 15.5) that ignore inert. Modal traps keyboard focus. */}
+      <div className="game-area" inert={gameCovered} aria-hidden={gameCovered || undefined}>
         <PlayerSection
           num={2}
           wins={score[1]}

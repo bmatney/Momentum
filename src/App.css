@@ -40,7 +40,7 @@ h1 { font-size: 2.2rem; } h2 { font-size: 1.85rem; } h3 { font-size: 1.35rem; }
 p { line-height: 1.55; margin: 0; }
 .container {
   display: flex; align-items: center; justify-content: center;
-  width: 100%; min-height: 100dvh;
+  width: 100%; min-height: 100vh; min-height: 100dvh;
   padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
   position: relative; isolation: isolate;
   background: radial-gradient(ellipse at 50% 0%, #13314580, transparent 55%), radial-gradient(ellipse at 50% 100%, #3b241e80, transparent 55%);
@@ -49,14 +49,14 @@ p { line-height: 1.55; margin: 0; }
   position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
   width: min(54vw, 280px); opacity: .045; pointer-events: none; z-index: -1;
 }
-.game-area { display: flex; flex-direction: column; width: 100%; max-width: 620px; min-height: calc(100dvh - max(12px, env(safe-area-inset-top)) - max(12px, env(safe-area-inset-bottom))); }
+.game-area { display: flex; flex-direction: column; width: 100%; max-width: 620px; min-height: calc(100vh - max(12px, env(safe-area-inset-top)) - max(12px, env(safe-area-inset-bottom))); min-height: calc(100dvh - max(12px, env(safe-area-inset-top)) - max(12px, env(safe-area-inset-bottom))); }
 .player { flex: 1 0 auto; min-height: min-content; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; }
 .player-rotate { transform: rotate(180deg); }
 .player-name { font-size: 1.4rem; letter-spacing: 1px; color: var(--text-dim); max-width: 100%; overflow-wrap: anywhere; }
 .player-open { background: transparent; border: none; padding: 4px 12px; }
 .first-name-active { color: var(--uvs-blue); }
 .player-caption { text-align: center; overflow-wrap: anywhere; font-size: .875rem; color: var(--text-dim); letter-spacing: 1px; text-transform: uppercase; }
-.life-total { font-family: var(--display-font); font-weight: 700; font-size: clamp(66px, 16dvh, 150px); font-variant-numeric: tabular-nums; line-height: 1; margin: 4px 0 10px; letter-spacing: -2px; }
+.life-total { font-family: var(--display-font); font-weight: 700; font-size: clamp(66px, 16vh, 150px); font-size: clamp(66px, 16dvh, 150px); font-variant-numeric: tabular-nums; line-height: 1; margin: 4px 0 10px; letter-spacing: -2px; }
 .controls { display: flex; gap: 16px; }
 .controls button { width: 76px; min-height: 48px; font-size: 2rem; color: var(--uvs-orange); border-color: #75869f; background: #1c293e; }
 .center-divider { padding: 12px 0 8px; border-top: 1px solid #344258; border-bottom: 1px solid #344258; display: flex; flex-direction: column; align-items: center; gap: 6px; }
@@ -124,7 +124,7 @@ summary { cursor: pointer; min-height: 44px; padding: 12px 0; }
 @media (max-height: 700px) {
   .attack-panel { padding: 16px; gap: 12px; }
   .player-name { font-size: 1.1rem; min-height: 44px; }
-  .life-total { font-size: clamp(44px, 10dvh, 70px); margin: 2px 0 4px; }
+  .life-total { font-size: clamp(44px, 10vh, 70px); font-size: clamp(44px, 10dvh, 70px); margin: 2px 0 4px; }
   .player { padding: 4px; }
   .center-divider { padding: 6px 0; gap: 3px; }
   .controls button { min-height: 44px; padding: 4px 14px; }

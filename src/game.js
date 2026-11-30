@@ -85,7 +85,7 @@ export function gameReducer(state, action) {
     case 'undo': {
       if (state.manualResult !== null) return { ...state, manualResult: null,
         gameOver: winner(state.player1Life, state.player2Life) };
-      const previous = state.history.at(-1);
+      const previous = state.history[state.history.length - 1];
       if (!previous) return state;
       return { ...state, player1Life: previous.p1, player2Life: previous.p2,
         gameOver: winner(previous.p1, previous.p2), history: state.history.slice(0, -1) };
