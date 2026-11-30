@@ -117,6 +117,8 @@ are produced unsigned, as before.
 The installable web app is hosted at https://bmatney.github.io/Momentum/play/.
 Use `npm run build:web` to build into `work/web-dist`; the normal `npm run build`
 continues to produce the native app assets in `dist` without a service worker.
+Web-only files (the app manifest and install icons) live in `web-public/` and are
+added to the web build only, so the iOS and Android apps don't ship them.
 Run `python3 scripts/publish-web.py` to publish the web output to the `play/`
 subtree of `gh-pages`. This preserves the support and privacy pages, replaces
 old web assets, and refuses a non-fast-forward update.
