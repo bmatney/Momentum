@@ -18,7 +18,8 @@
     "version:bump": "node scripts/version.mjs bump",
     "prepare:android": "npm run check && cap sync android",
     "build:web": "vite build --base=/Momentum/play/ --outDir=work/web-dist && node scripts/build-web-worker.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "store:assets": "npm run build && node scripts/store-assets.mjs"
   },
   "dependencies": {
     "@capacitor-community/keep-awake": "^8.0.0",

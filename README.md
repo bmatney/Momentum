@@ -93,6 +93,10 @@ and their URLs are configured in `release.config.json`. The policy's Markdown co
 `docs/site/privacy.html`.
 Do not mark the release check complete until the store version numbers are verified.
 
+The Google Play listing (descriptions, screenshots, feature graphic and release notes) is
+kept in [`docs/store/`](docs/store/README.md); `npm run store:assets` regenerates its
+images. Every build uploaded to a store is tagged in git, such as `v1.1.0-build3`.
+
 ## Signed Android release
 
 Release signing is configured in Gradle and reads two inputs:

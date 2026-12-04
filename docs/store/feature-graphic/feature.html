@@ -1,0 +1,84 @@
+<!doctype html>
+<!-- Google Play feature graphic (1024x500). Render with: npm run store:assets -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face {
+    font-family: 'Barlow Condensed';
+    src: url('../../../public/fonts/BarlowCondensed-Bold.woff2') format('woff2');
+    font-weight: 700;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1024px; height: 500px; overflow: hidden; background: #080e18; }
+  .graphic {
+    position: relative; width: 1024px; height: 500px; overflow: hidden;
+    background:
+      radial-gradient(ellipse 520px 420px at 230px 250px, #19405bcc, transparent 70%),
+      radial-gradient(ellipse 640px 360px at 960px 520px, #4a2a1fb3, transparent 70%),
+      radial-gradient(ellipse 600px 300px at 700px -40px, #12304499, transparent 70%),
+      linear-gradient(135deg, #0b1c2d 0%, #080e18 55%, #0d1220 100%);
+    display: flex; align-items: center;
+    font-family: 'Barlow Condensed', system-ui, sans-serif; color: #f5f8fc;
+  }
+  .logo {
+    width: 400px; flex: 0 0 400px; display: flex; justify-content: center; align-items: center;
+  }
+  .logo .shield { width: 330px; height: 330px; background-repeat: no-repeat;
+    filter: drop-shadow(0 18px 40px #000a); }
+  .copy { padding-left: 30px; }
+  .wordmark {
+    font-size: 100px; line-height: 0.95; letter-spacing: 9px; text-transform: uppercase;
+    background: linear-gradient(90deg, #ffffff 0%, #d9f6fb 45%, #57d9ed 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .accent { margin-top: 16px; width: 120px; height: 5px; border-radius: 3px;
+    background: linear-gradient(90deg, #57d9ed, #ff884d); }
+  .tagline {
+    margin-top: 16px; font-size: 36px; letter-spacing: 1px; color: #57d9ed;
+  }
+  .tagline b { color: #ff884d; font-weight: 700; }
+  .features {
+    margin-top: 22px; display: flex; gap: 10px; flex-wrap: nowrap;
+  }
+  .features span {
+    font-size: 19px; letter-spacing: 1.2px; white-space: nowrap; text-transform: uppercase; color: #dce6f2;
+    padding: 7px 14px; border: 1px solid #ffffff2e; border-radius: 10px; background: #142033b3;
+  }
+</style>
+</head>
+<body>
+  <div class="graphic">
+    <div class="logo"><div class="shield"></div></div>
+    <div class="copy">
+      <div class="wordmark">Momentum</div>
+      <div class="accent"></div>
+      <div class="tagline">Life &amp; match tracker <b>for every battle</b></div>
+      <div class="features">
+        <span>Attack calculator</span><span>Round timer</span><span>Best of 3</span><span>Undo</span>
+      </div>
+    </div>
+  </div>
+<script>
+  window.ready = new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+      const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+      const d = g.getImageData(0, 0, c.width, c.height).data;
+      let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
+      for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) {
+        if (d[(y * c.width + x) * 4 + 3] > 12) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      }
+      const w = x1 - x0 + 1, h = y1 - y0 + 1, box = 330, scale = box / Math.max(w, h);
+      const el = document.querySelector('.shield');
+      el.style.backgroundImage = 'url(../../artwork/splash.png)';
+      el.style.backgroundSize = `${img.width * scale}px ${img.height * scale}px`;
+      el.style.backgroundPosition = `${-x0 * scale + (box - w * scale) / 2}px ${-y0 * scale + (box - h * scale) / 2}px`;
+      resolve({ crop: [x0, y0, w, h], scale: +scale.toFixed(3) });
+    };
+    img.src = '../../artwork/splash.png';
+  });
+</script>
+</body>
+</html>
