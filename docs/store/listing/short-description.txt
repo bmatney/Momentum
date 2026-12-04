@@ -1,0 +1,1 @@
+Two-player life tracker with attack calculator, round timer & best-of-3 record.

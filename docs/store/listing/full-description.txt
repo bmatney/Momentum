@@ -1,0 +1,41 @@
+Momentum is a fast, focused life and match tracker for two-player card battles. Set it on the table between you and your opponent: each player's side faces them, with big, easy-to-read totals and buttons sized for quick taps mid-game.
+
+TRACK EVERY GAME
+• Big life totals for both players, with one-tap + and − buttons
+• Set each player's name and starting health (25 by default)
+• Choose who goes first, or roll two D20s and let the winner pick first or second
+• Undo the last change, even after a winning hit
+• Health history shows every change in the current game, newest first
+
+ATTACK CALCULATOR
+Tap a player's name to work out damage before you apply it:
+• Set speed, damage and attack zone (high, mid or low)
+• See the result for no block, half block and full block at a glance
+• Throw attacks are handled for you: a full block still takes half damage, rounded up
+• Adjust either player's life without leaving the calculator
+
+BEST-OF-THREE MATCHES
+• First to two game wins takes the match; draws are recorded without adding a win
+• Record a concession or a draw when a game ends some other way
+• Correct earlier results if a score was entered wrong
+• Restart a game while keeping the match record, or start a fresh match
+
+ROUND TIMER
+• A 50-minute round timer starts when you choose who goes first
+• It keeps running between games and even while the app is closed
+• Optional vibration alerts at five minutes left and when time runs out
+• Pause and resume at any time
+
+BUILT FOR THE TABLE
+• Keeps your screen awake during a match (optional)
+• Vibration feedback on every change (optional)
+• Picks up exactly where you left off if the app is closed
+• Works offline with no sign-in
+• Screen reader support: TalkBack reads each player's name with their life total and announces every change
+
+PRIVATE BY DESIGN
+No account, no ads and no analytics. Names, matches and settings stay on your device; Momentum doesn't send them anywhere.
+
+Momentum is an unofficial companion app for UniVersus players. It is not affiliated with, endorsed by or sponsored by UVS Games. UniVersus is a trademark of its respective owner.
+
+Questions or feedback? Email momentumuvs@gmail.com

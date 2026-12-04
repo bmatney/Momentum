@@ -1,0 +1,11 @@
+<en-US>
+Momentum 1.1.1
+
+• Fills the whole screen on newer Android phones, with no white bars at the top or bottom
+• Screen reader support: TalkBack reads each life total with the player's name and announces every change
+• The attack calculator now shows player names instead of P1/P2
+• Fixed: Undo could blank the app on some older phones, and life totals could appear very small
+• Much smaller download and install size
+
+Thanks for testing! Please report anything that looks off.
+</en-US>
