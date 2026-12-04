@@ -49,12 +49,12 @@ Public privacy/support URLs and confirmed store versions are still required by `
 See [release account references](docs/release-accounts.md) before publishing.
 Public support and other Momentum communications use momentumuvs@gmail.com.
 
-## Release 1.1.0 preparation
+## Releases
 
 ### Version numbers
 
 The version is kept in one place, `package.json`: `version` is the marketing version
-(1.1.0) and `buildNumber` is the build number shared by both stores (iOS build,
+(currently 1.1.1) and `buildNumber` is the build number shared by both stores (iOS build,
 Android version code). Android reads both values from `package.json` at build time;
 the Xcode project is updated by script and `npm test` fails if it drifts.
 
@@ -80,14 +80,17 @@ viewport unit lacks a `vh` fallback. This does not replace testing on the oldest
 
 The unused `@capacitor/assets` generator was removed to eliminate its vulnerable
 transitive dependencies. Existing native icons and splash assets remain in the
-repository. The `xcode` parser's `uuid` dependency is overridden to 11.1.1 or newer
+repository; their master artwork (`icon.png`, 2732×2732, and `splash.png`) is kept in
+`docs/artwork/` and is not part of any build. The `xcode` parser's `uuid` dependency is overridden to 11.1.1 or newer
 within major 11; parser, UUID generation and project serialization were checked.
 Review this override when Capacitor updates its parser dependency.
 
 Public support and privacy pages are maintained in `docs/site/` and published
 from the `gh-pages` branch at https://bmatney.github.io/Momentum/ and
 https://bmatney.github.io/Momentum/privacy.html. Both live pages were verified,
-and their URLs are configured in `release.config.json`.
+and their URLs are configured in `release.config.json`. The policy's Markdown copy is
+`docs/privacy.md` (checked by `npm run release:check`); keep it in step with
+`docs/site/privacy.html`.
 Do not mark the release check complete until the store version numbers are verified.
 
 ## Signed Android release

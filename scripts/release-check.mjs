@@ -17,7 +17,7 @@ const pkg = JSON.parse(read('package.json'));
 const currentVersion = `${pkg.version} (${pkg.buildNumber})`;
 requireCheck(release.confirmedStoreVersion === currentVersion,
   `Confirm that build ${pkg.buildNumber} has never been uploaded to Google Play or App Store Connect, then set confirmedStoreVersion in release.config.json to "${currentVersion}" (currently ${JSON.stringify(release.confirmedStoreVersion ?? null)}).`);
-requireCheck(!/\[Insert|CONTACT_REQUIRED|\\rtf1/.test(read('privacy.md')), 'Finish the privacy policy contact information.');
+requireCheck(!/\[Insert|CONTACT_REQUIRED|\\rtf1/.test(read('docs/privacy.md')), 'Finish the privacy policy contact information.');
 if (errors.length) {
   console.error('Release preparation is incomplete:\n' + errors.map(e => `- ${e}`).join('\n'));
   process.exitCode = 1;
