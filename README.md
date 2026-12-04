@@ -102,4 +102,6 @@ the project layout.
 Momentum is an unofficial companion app. It is not affiliated with, endorsed by or
 sponsored by UVS Games. UniVersus is a trademark of its respective owner.
 
+Momentum Logo designed by Rebecca McCartan.
+
 The Barlow Condensed font by Jeremy Tribby is bundled under the SIL Open Font License.
