@@ -1,148 +1,212 @@
 # Momentum
 
-A two-player life tracker for UniVersus, built with React and Capacitor.
+Momentum is a two-player life and match tracker for UniVersus, built with React and
+[Capacitor](https://capacitorjs.com/) for Android, iOS and the web.
 
-## Development
+- **Web app:** https://bmatney.github.io/Momentum/play/
+- **Support:** https://bmatney.github.io/Momentum/ · momentumuvs@gmail.com
+- **Privacy policy:** https://bmatney.github.io/Momentum/privacy.html
 
-- `npm ci` installs the locked dependencies.
-- `npm run dev` starts the web preview.
-- `npm run lint` checks source code, excluding generated native web assets.
-- `npm test` checks game state, Undo, reset, saved-game recovery and version sync.
-- `npm run test:e2e` drives the production build in a Chromium phone (Android engine)
-  and a WebKit phone (iOS engine): setup, life changes, history and Undo, the attack
-  calculator, a full best-of-three match, the dice roll, reload recovery, reset options,
-  small-screen layout, dialog keyboard access and screen reader announcements. Run `npx playwright install chromium webkit`
-  once first. CI runs both suites on every pull request.
-- `npm run build` produces the production web app in `dist/`.
+Momentum is an unofficial companion app. It is not affiliated with, endorsed by or
+sponsored by UVS Games.
 
-## Native builds
+## Features
 
-After web changes, run `npm run build`, then `npx cap copy ios` and/or
-`npx cap copy android` before building in Xcode or Android Studio.
-Use `npx cap sync` when native plugin dependencies change.
+- Life totals for two players facing each other across the table, with Undo and a
+  health history
+- Player names, adjustable starting health, and choosing or rolling D20s for who goes first
+- Attack calculator: speed, damage, zone and Throw, with no, half and full block results
+- Best-of-three match record, including concessions, draws and corrections
+- 50-minute round timer that keeps running between games and while the app is closed
+- Optional vibration, timer alerts and keep-screen-awake
+- Works offline; everything is saved on the device. No account, ads or analytics.
+- Screen reader support for life totals and life changes
 
-The iOS app uses a scene manifest and `SceneDelegate`, with `Main.storyboard`
-creating the Capacitor bridge. Scene URL events are forwarded to Capacitor.
+## Getting started
 
-## Saved games
+Requirements:
 
-The current match is saved locally after state changes under `momentum.game.v1`.
-Starting life, current life, first player, pending dice results, and Undo history
-are restored on launch. Temporary attack-panel edits are not saved.
-Invalid or unsupported saved data falls back to a fresh match. Failed writes
-show an in-app warning. Clearing app data removes the saved match.
+- [Node.js](https://nodejs.org/) 22 or newer (CI uses Node 24)
+- For Android: Android Studio 2026.2.2 or newer
+- For iOS: macOS with Xcode
 
-## Companion features
+```bash
+npm ci          # install the locked dependencies
+npm run dev     # start the app in a browser with live reload
+```
 
-- Roll winners choose first or second; the highlighted player is the first player.
-- Attack buttons preview damage. Throw applies half damage, rounded up, on a full block.
-- History shows health changes in reverse order and supports Undo.
-- Optional player names and vibration/screen-awake settings are saved locally.
-- Help includes rules, privacy, support contact, and the unofficial-app notice.
-- Barlow Condensed is bundled for offline use under the license in `public/fonts/OFL.txt`.
+## Scripts
 
-Settings use `momentum.preferences.v1`; existing `momentum.game.v1` saves remain compatible.
-Public privacy/support URLs and confirmed store versions are still required by `npm run release:check`.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` | Production build for the native apps, in `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | ESLint, including a check against JavaScript too new for older phones |
+| `npm test` | Unit tests (game logic, saved games, timer, version sync, CSS compatibility) |
+| `npm run test:e2e` | End-to-end tests in a Chromium phone and a WebKit phone |
+| `npm run check` | Lint, unit tests and build |
+| `npm run build:web` | Installable offline web app, in `work/web-dist/` |
+| `npm run release:check` | Checks the release configuration before a store upload |
+| `npm run version:show` / `version:bump` / `version:sync` | Manage the app version (see [Versions](#versions)) |
+| `npm run store:assets` | Regenerate the Google Play screenshots and feature graphic |
 
-## Publishing and contact accounts
+## Testing
 
-See [release account references](docs/release-accounts.md) before publishing.
-Public support and other Momentum communications use momentumuvs@gmail.com.
+```bash
+npm test
+npx playwright install chromium webkit   # once
+npm run test:e2e
+```
+
+The end-to-end tests drive the production build on a Pixel-sized Chromium phone
+(Android's engine) and an iPhone-sized WebKit phone (iOS's engine). They cover setup,
+life changes, history and Undo, the attack calculator, a full match, the dice roll,
+saving across a reload, reset options, small-screen layout, keyboard access to dialogs
+and screen reader announcements.
+
+GitHub Actions runs lint, unit tests, end-to-end tests, an Android build and an iOS
+build on every pull request. All of them must pass before a pull request can be merged
+into `main`.
+
+## Building the Android and iOS apps
+
+After changing the web app, copy it into the native projects:
+
+```bash
+npm run build
+npx cap sync        # or: npx cap copy android / npx cap copy ios
+```
+
+Then open `android/` in Android Studio or `ios/App/App.xcodeproj` in Xcode, or use
+`npx cap open android` / `npx cap open ios`.
+
+Platform targets: Android 7.0 (API 24) and newer, targeting API 36; iOS 15 and newer.
+The iOS project uses Swift Package Manager (no CocoaPods).
+
+Android release builds are shrunk with R8. Gradle uses Java 25; Android Studio's
+bundled JDK works, and Gradle downloads one if needed.
+
+### Older phones
+
+The app supports web engines back to Android System WebView 91 and iOS Safari 15.0.
+Vite compiles syntax for those engines, but not newer built-in functions, so:
+
+- `npm run lint` rejects JavaScript built-ins newer than ES2021 in `src/`
+  (for example `Array.prototype.at`).
+- `npm test` fails if a CSS rule uses a dynamic viewport unit such as `dvh` without a
+  `vh` fallback.
+
+These checks don't replace testing on an old device or emulator.
 
 ## Releases
 
-### Version numbers
+### Versions
 
-The version is kept in one place, `package.json`: `version` is the marketing version
-(currently 1.1.1) and `buildNumber` is the build number shared by both stores (iOS build,
-Android version code). Android reads both values from `package.json` at build time;
-the Xcode project is updated by script and `npm test` fails if it drifts.
+The version lives only in `package.json`: `version` is the version name (for example
+1.1.1), and `buildNumber` is the build number used by both stores (the Android version
+code and the iOS build). Android reads both at build time. The Xcode project is updated
+by script, and `npm test` fails if it falls out of sync.
 
 ```bash
 npm run version:show
-npm run version:bump            # build number +1 (use before every store upload)
-npm run version:bump -- patch   # also: minor, major; the build number always goes up
-npm run version:sync            # rewrite the Xcode project from package.json
+npm run version:bump             # build number +1 (before every store upload)
+npm run version:bump -- patch    # also minor or major; the build number always goes up
+npm run version:sync             # rewrite the Xcode project from package.json
 ```
 
-Google Play never accepts a build number twice (build 2 was uploaded on Oct 29, 2026
-and build 3 on Nov 29, 2026), so bump before each upload. After confirming the new
-number is unused on both stores, set `confirmedStoreVersion` in `release.config.json`
-to the exact string `npm run release:check` asks for, such as `"1.1.0 (4)"`; any later
-bump invalidates that confirmation automatically.
-Android uses Gradle 9.9.3 and AGP 9.5.3 (Android Studio 2026.2.2 or newer); targets
-remain Android API 36 and iOS 15+.
-The oldest web engines supported are iOS Safari 15.0 and Android System WebView 91
-(Android 10 without WebView updates, tested on an emulator). Vite targets those for
-syntax; `npm run lint` rejects JavaScript built-ins newer than ES2021 (such as
-`Array.prototype.at`, Chrome 92) in `src/`, and `npm test` fails if a `dvh`-style
-viewport unit lacks a `vh` fallback. This does not replace testing on the oldest devices.
+Google Play never accepts the same build number twice, so bump it before each upload.
+Once you have confirmed the new number hasn't been used in either store, set
+`confirmedStoreVersion` in `release.config.json` to the exact value that
+`npm run release:check` asks for, such as `"1.1.1 (4)"`. Bumping the version again
+invalidates that confirmation.
 
-The unused `@capacitor/assets` generator was removed to eliminate its vulnerable
-transitive dependencies. Existing native icons and splash assets remain in the
-repository; their master artwork (`icon.png`, 2732×2732, and `splash.png`) is kept in
-`docs/artwork/` and is not part of any build. The `xcode` parser's `uuid` dependency is overridden to 11.1.1 or newer
-within major 11; parser, UUID generation and project serialization were checked.
-Review this override when Capacitor updates its parser dependency.
+Each build uploaded to a store is tagged in git as `v<version>-build<number>`, such as
+`v1.1.0-build3`.
 
-Public support and privacy pages are maintained in `docs/site/` and published
-from the `gh-pages` branch at https://bmatney.github.io/Momentum/ and
-https://bmatney.github.io/Momentum/privacy.html. Both live pages were verified,
-and their URLs are configured in `release.config.json`. The policy's Markdown copy is
-`docs/privacy.md` (checked by `npm run release:check`); keep it in step with
-`docs/site/privacy.html`.
-Do not mark the release check complete until the store version numbers are verified.
+### Signed Android release
 
-The Google Play listing (descriptions, screenshots, feature graphic and release notes) is
-kept in [`docs/store/`](docs/store/README.md); `npm run store:assets` regenerates its
-images. Every build uploaded to a store is tagged in git, such as `v1.1.0-build3`.
+Release signing reads two inputs, and never stores passwords in a file:
 
-## Signed Android release
-
-Release signing is configured in Gradle and reads two inputs:
-
-- `android/keystore.properties` (git-ignored) with the keystore path and key alias.
-  Copy `android/keystore.properties.example` to create it. It never contains passwords.
-- The `MOMENTUM_KEYSTORE_PASSWORD` environment variable (and `MOMENTUM_KEY_PASSWORD`
-  if the key password differs from the keystore password).
-
-To build a signed bundle for Google Play, first run `npm run version:bump` so the
-build number is one Play has never seen, then run:
+- `android/keystore.properties` (ignored by git) with the keystore path and key alias.
+  Create it from `android/keystore.properties.example`.
+- The `MOMENTUM_KEYSTORE_PASSWORD` environment variable, plus `MOMENTUM_KEY_PASSWORD` if
+  the key password is different.
 
 ```bash
-scripts/android-release.sh
+scripts/android-release.sh [output-folder]
 ```
 
-It prompts for the keystore password without echoing it, runs `npm run check`,
-syncs Capacitor, builds `bundleRelease`, verifies the signature, and copies the
-bundle to `~/Documents/Momentum-<version>-build<code>.aab` (pass another folder as
-the first argument to change that). Without `keystore.properties`, release builds
-are produced unsigned, as before.
+The script asks for the keystore password, runs `npm run check`, syncs Capacitor,
+builds the release bundle, verifies its signature, and saves it as
+`Momentum-<version>-build<number>.aab` in the output folder (`~/Documents` by default).
+Without `keystore.properties`, release builds are produced unsigned.
+
+### Google Play listing
+
+The store descriptions, screenshots, feature graphic and release notes are kept in
+[`docs/store/`](docs/store/README.md). `npm run store:assets` regenerates the images.
 
 ## Web app
 
-The installable web app is hosted at https://bmatney.github.io/Momentum/play/.
-Use `npm run build:web` to build into `work/web-dist`; the normal `npm run build`
-continues to produce the native app assets in `dist` without a service worker.
-Web-only files (the app manifest and install icons) live in `web-public/` and are
-added to the web build only, so the iOS and Android apps don't ship them.
-Run `python3 scripts/publish-web.py` to publish the web output to the `play/`
-subtree of `gh-pages`. This preserves the support and privacy pages, replaces
-old web assets, and refuses a non-fast-forward update.
+```bash
+npm run build:web
+python3 scripts/publish-web.py
+```
 
-The generated service worker precaches the complete build, including lazy plugin
-chunks, fonts, and icons. It only handles requests inside `/Momentum/play/`.
-Updates wait until existing clients close; there is no forced reload or
-skip-waiting action during a match. Reopen online between matches for updates.
-Saved games stay in local browser storage and do not sync with native installs.
-Browser storage eviction or clearing site data can remove offline files and saves.
+`build:web` creates the installable web app in `work/web-dist/`, with a service worker
+that caches every file for offline use. `publish-web.py` publishes it to the `play/`
+folder of the `gh-pages` branch, using the GitHub CLI (`gh`), and leaves the support
+pages there untouched. The web app manifest and install icons live in `web-public/` and
+are only added to the web build.
 
-On iPhone, open in Safari and choose Share → Add to Home Screen. On Android,
-choose Install app / Add to Home screen from the browser menu. Allow the initial
-online load to complete before going offline. Browser support determines wake
-lock and orientation locking; vibration is unavailable in iPhone web apps.
+To install it, open the web app in Safari on iPhone and choose **Share → Add to Home
+Screen**, or use **Install app** in your browser on Android. Load it once while online
+before using it offline. Updates are applied after every Momentum tab or window has been
+closed. Matches saved in a browser stay in that browser and don't sync with the native
+apps. Vibration, screen wake lock and orientation lock depend on the browser; iPhone web
+apps can't vibrate.
 
-Validation: lint and 24 game tests passed; both native and web builds passed.
-Chrome loaded the web build at its deployment path; after stopping the local
-server, reload restored the match and elapsed timer, and health/undo still worked.
-Physical iPhone Home Screen installation still requires a device check.
+## Saved data
+
+Everything is stored locally on the device:
+
+- `momentum.game.v1`: the current match, including life totals, Undo history, dice
+  results, match record and round timer
+- `momentum.preferences.v1`: player names and settings
+
+Saved data that is invalid or from an unsupported version is ignored, and a new match
+starts. If a save fails, the app shows a warning. Clearing the app's data removes
+everything.
+
+## Project layout
+
+```text
+src/            React app (game logic in game.js, UI in App.jsx and components)
+tests/          Unit tests; tests/e2e/ has the Playwright end-to-end tests
+public/         Files copied into every build (the bundled font)
+web-public/     Web-only files: app manifest and install icons
+android/, ios/  Capacitor native projects
+scripts/        Release, version, web publishing and store-asset scripts
+docs/site/      Support and privacy pages, published on GitHub Pages
+docs/store/     Google Play listing text and images
+docs/artwork/   Master icon and splash artwork (not part of any build)
+docs/privacy.md Privacy policy text (keep in step with docs/site/privacy.html)
+```
+
+## Maintenance notes
+
+- Dependabot opens weekly update pull requests for npm, Gradle and GitHub Actions.
+  Capacitor packages are grouped so they move together.
+- Minor and major updates of the Android Gradle Plugin and `kotlin-stdlib` are skipped.
+  The plugin can't be newer than the installed Android Studio supports, and Android lint
+  can't read a Kotlin standard library more than one minor version newer than its own.
+  Update them together with Android Studio.
+- `package.json` overrides the `uuid` package used by the `xcode` parser (which comes in
+  through Capacitor's tools) to version 11.1.1 or newer. Revisit this when Capacitor
+  updates that dependency.
+
+## Credits
+
+The Barlow Condensed font by Jeremy Tribby is bundled under the SIL Open Font License
+(`public/fonts/OFL.txt`). UniVersus is a trademark of its respective owner.
